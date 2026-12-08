@@ -1,100 +1,108 @@
-// hero.ts — Margin Work: two small, purposeful behaviours.
-// 1) A soft divider under the sticky header once the page has scrolled.
-// 2) The project form: collects every field and opens WhatsApp with one tidy message.
-// Compile: tsc hero.ts --target ES2019 --lib dom,es2019 --strict
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Margin Work: Book Editing, Cover Design &amp; Formatting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Margin Work helps authors take a finished draft to a published book: manuscript editing, beta reading, cover and interior design, and print-ready files.">
+<meta property="og:title" content="Margin Work: Book Editing, Cover Design &amp; Formatting">
+<meta property="og:description" content="Edited, designed and ready to publish. Manuscript editing, beta reading, cover and interior design for authors worldwide.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="page" id="top">
 
-/** Retry until the element exists (the page renders its markup after load). */
-function whenReady<T extends Element>(selector: string, callback: (el: T) => void, tries = 40): void {
-  const el = document.querySelector<T>(selector);
-  if (el) {
-    callback(el);
-    return;
-  }
-  if (tries > 0) {
-    window.setTimeout(() => whenReady<T>(selector, callback, tries - 1), 150);
-  }
-}
+<header class="head" id="site-header"><div class="c bar">
+<a href="#top" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px"><img src="assets/logo.png" alt="" width="40" height="40" style="width:40px;height:40px;border-radius:8px;object-fit:cover">Margin Work</a>
+<nav class="nav"><a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#about">About</a><a class="l" href="#faq">FAQ</a><a href="#start" class="btn s">Get a quote</a></nav>
+</div></header>
 
-function initHeader(): void {
-  whenReady<HTMLElement>("#site-header", (header: HTMLElement): void => {
-    const update = (): void => {
-      header.dataset.scrolled = String(window.scrollY > 8);
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  });
-}
+<section class="c hero">
+<div>
+<p class="eye">Book editing · Design · Formatting</p>
+<h1 class="hd">Edited, designed and ready to publish.</h1>
+<p class="lead">I help authors take a finished draft to a published book: manuscript editing, beta reading, cover and interior design, and print-ready files.</p>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:24px 32px"><a href="#start" class="btn">Start your project</a><a href="#work" class="link">See my work</a></div>
+<p class="sm" style="margin-top:32px">Around 50 books completed · 5-star reviews from authors worldwide</p>
+</div>
+<div class="vid"><img src="assets/hero-cartoon.gif" alt="Animated cartoon of an editor reviewing manuscript pages" width="800" height="450"></div>
+</section>
 
-const WHATSAPP_NUMBER = "2349060891445";
+<section id="work" class="sec soft"><div class="c">
+<p class="eye">Selected work</p>
+<h2 class="hd" style="margin-bottom:56px">Recent books.</h2>
+<div class="grid3"><a href="#start" class="wk"><div class="cover"><img src="assets/the-chronicle.jpg" alt="The Chronicle book cover" loading="lazy" width="720" height="1080" style=""></div><h3 class="h3">The Chronicle</h3><p class="sm">Cover design</p></a><a href="#start" class="wk"><div class="cover"><img src="assets/tupac-a-lous.jpg" alt="Tupac A Lous book cover" loading="lazy" width="720" height="1080" style=""></div><h3 class="h3">Tupac A Lous</h3><p class="sm">Full wrap cover design</p></a><a href="#start" class="wk"><div class="cover"><img src="assets/credit-repair-blueprint.png" alt="The Credit Repair Business Blueprint book cover" loading="lazy" width="720" height="1080" style="object-fit:contain;padding:20px"></div><h3 class="h3">The Credit Repair Business Blueprint</h3><p class="sm">Print-ready ebook design</p></a></div>
+</div></section>
 
-type Line = readonly [label: string, value: string];
+<section id="reviews" class="sec"><div class="c">
+<p class="eye">Reviews</p>
+<h2 class="hd" style="margin-bottom:56px">What authors say.</h2>
+<div class="grid3"><figure class="q"><p class="stars" role="img" aria-label="5 stars">★★★★★</p><blockquote>“As a first-time author, I think I really lucked out choosing to work with Margin Work. His detailed notes and feedback were incredibly useful. He managed to wrangle my convoluted sentences while still maintaining my voice and was so encouraging. It was a pleasure working with him, and I will definitely be back for book 2!”</blockquote><figcaption class="sm">First-time author · Canada</figcaption></figure><figure class="q"><p class="stars" role="img" aria-label="5 stars">★★★★★</p><blockquote>“Margin Work did a very thorough job reviewing the manuscript. He caught wording inconsistencies, repetition, formatting issues, and several areas where the reader experience could be clearer. His comments were specific and actionable, and his work helped strengthen the manuscript while respecting the original tone and direction of the book.”</blockquote><figcaption class="sm">Manuscript editing client · Philippines</figcaption></figure><figure class="q"><p class="stars" role="img" aria-label="5 stars">★★★★★</p><blockquote>“It was a great experience working with Margin Work on the book formatting. He was professional, detail-oriented, and attentive to the needs of the manuscript. His expertise helped ensure the book looked polished, professional, and ready for publication. I truly appreciated his communication, patience, and commitment.”</blockquote><figcaption class="sm">Andrew · United States</figcaption></figure></div>
+</div></section>
 
-/** Builds the WhatsApp message from the form, skipping empty optional fields. */
-function buildMessage(form: HTMLFormElement): string {
-  const data: FormData = new FormData(form);
-  const get = (key: string): string => String(data.get(key) ?? "").trim();
-  const services: string = data.getAll("services").map(String).join(", ");
+<section id="services" class="sec soft"><div class="c">
+<p class="eye">Services</p>
+<h2 class="hd" style="margin-bottom:56px">Everything your book needs, in one place.</h2>
+<div class="list"><div class="item"><h3 class="h3">Developmental editing</h3><p class="sm">Structure, pacing, plot, argument and voice, with a clear editorial letter you can act on.</p></div><div class="item"><h3 class="h3">Copyediting &amp; line editing</h3><p class="sm">Sentence-level polish for clarity, flow, grammar and consistency.</p></div><div class="item"><h3 class="h3">Proofreading</h3><p class="sm">The final check for typos and layout slips before you go to print.</p></div><div class="item"><h3 class="h3">Beta reading</h3><p class="sm">Honest reader feedback on story, characters and what keeps pages turning.</p></div><div class="item"><h3 class="h3">Cover design</h3><p class="sm">Front, spine and back covers designed for your genre and shelf.</p></div><div class="item"><h3 class="h3">Interior layout &amp; formatting</h3><p class="sm">Typesetting for novels, non-fiction and children’s picture books, as print-ready PDF and ebook.</p></div></div>
+<details style="margin-top:56px"><summary>Genres I work with</summary><p class="sm" style="margin-top:12px">173 genres and formats across fiction, non-fiction and poetry.</p><div class="gen"><div><h3 class="h3">Action &amp; adventure</h3><p class="sm">Action, Adventure, Western, Military Fiction, War Fiction, Sports Fiction, Superhero Fiction, Espionage, Spy Fiction</p></div><div><h3 class="h3">Fantasy &amp; science fiction</h3><p class="sm">Fantasy, Science Fiction, Urban Fantasy, Epic Fantasy, High Fantasy, Dark Fantasy, Magical Realism, Dystopian Fiction, Utopian Fiction, Post-Apocalyptic Fiction, Climate Fiction</p></div><div><h3 class="h3">Romance</h3><p class="sm">Romance, Contemporary Romance, Historical Romance, Romantic Suspense, Paranormal Romance, Dark Romance, Erotic Fiction, Adventure Romance</p></div><div><h3 class="h3">Mystery, thriller &amp; horror</h3><p class="sm">Mystery, Thriller, Psychological Thriller, Crime Fiction, Detective Fiction, Suspense, Horror, Gothic Fiction, Supernatural Fiction, Paranormal Fiction, Literary Thriller, Cozy Mystery, Legal Thriller, Medical Thriller, Techno-Thriller, Historical Mystery, Paranormal Mystery</p></div><div><h3 class="h3">Literary &amp; contemporary fiction</h3><p class="sm">Literary Fiction, Contemporary Fiction, Women’s Fiction, Historical Fiction, Coming-of-Age, Bildungsroman, Satire, Comedy, Tragedy, Drama, Political Fiction, Religious Fiction, Christian Fiction, African Fiction, LGBTQ+ Fiction, Family Saga, Domestic Fiction, Campus Fiction</p></div><div><h3 class="h3">Short &amp; special forms</h3><p class="sm">Short Stories, Flash Fiction, Novella, Anthology, Plays and Drama, Screenwriting, Graphic Novels, Comics, Manga, Light Novels</p></div><div><h3 class="h3">Children &amp; young readers</h3><p class="sm">Young Adult (YA), Middle Grade, Children’s Fiction, Picture Books, Fables, Folklore, Fairy Tales, Mythology, Legends</p></div><div><h3 class="h3">Memoir, biography &amp; true stories</h3><p class="sm">Biography, Autobiography, Memoir, Business Biography, True Crime, Journalism, Essays</p></div><div><h3 class="h3">Self-help &amp; personal growth</h3><p class="sm">Self-Help, Personal Development, Motivational, Inspirational, Productivity, Time Management, Career Development, Psychology, Mental Health, Relationships, Marriage, Parenting</p></div><div><h3 class="h3">Business &amp; finance</h3><p class="sm">Business, Entrepreneurship, Marketing, Digital Marketing, Sales, Leadership, Management, Finance, Personal Finance, Investing, Economics, Accounting</p></div><div><h3 class="h3">Faith &amp; spirituality</h3><p class="sm">Religion, Spirituality, Christian Living, Theology, Devotionals, Religious Texts, Proverbs</p></div><div><h3 class="h3">Society &amp; ideas</h3><p class="sm">Philosophy, History, Military History, African History, Politics, Political Science, Sociology, Anthropology, Education, Cultural Studies, LGBTQ+ Studies</p></div><div><h3 class="h3">Science, tech &amp; nature</h3><p class="sm">Science, Popular Science, Technology, Computer Science, Artificial Intelligence, Engineering, Mathematics, Medicine, Nature, Nature Writing, Environment, Climate Change</p></div><div><h3 class="h3">Health &amp; lifestyle</h3><p class="sm">Health, Fitness, Nutrition, Food and Cooking, Cookbooks, Gardening, Home Improvement, Travel, Sports, Fashion, Crafts</p></div><div><h3 class="h3">Arts &amp; creative</h3><p class="sm">Art, Photography, Music, Design</p></div><div><h3 class="h3">Poetry</h3><p class="sm">Poetry, Free Verse, Haiku, Sonnets, Epic Poetry, Narrative Poetry, Lyric Poetry, Spoken Word, Prose Poetry</p></div><div><h3 class="h3">Reference &amp; learning</h3><p class="sm">Reference, Encyclopedias, Dictionaries, Textbooks, Study Guides, Language Learning</p></div></div></details>
+</div></section>
 
-  const lines: Line[] = [
-    ["Name", get("name")],
-    ["Email", get("email")],
-    ["WhatsApp / phone", get("phone")],
-    ["Services needed", services],
-    ["Book title", get("title")],
-    ["Genre", get("genre")],
-    ["Word count / pages", get("words")],
-    ["Manuscript stage", get("stage")],
-    ["Publishing plan", get("publish")],
-    ["Deadline", get("deadline")],
-    ["Budget", get("budget")],
-    ["Manuscript / samples link", get("link")],
-    ["Heard about Margin Work via", get("source")],
-  ];
+<section id="about" class="sec soft"><div class="c about">
+<div class="photo"><img src="assets/mike.png" alt="Mike, founder of Margin Work" loading="lazy" width="465" height="537"></div>
+<div>
+<p class="eye">About</p>
+<h2 class="hd" style="margin-bottom:24px">Hi, I’m Mike.</h2>
+<p style="margin:0 0 16px;color:var(--ink)">I started Margin Work because too many good manuscripts stall between the draft and the shelf, split across editors, designers and formatters who never talk to each other. Here it all happens in one place, so your book keeps one voice and one standard from the first edit to the final file.</p>
+<p style="margin:0;color:var(--ink)">Since I started freelancing I’ve completed around 50 books, working with authors worldwide on novels, non-fiction and children’s picture books. You get honest feedback, clear communication and files ready to print and publish.</p>
+</div>
+</div></section>
 
-  const body: string = lines
-    .filter(([, value]: Line): boolean => value !== "")
-    .map(([label, value]: Line): string => `${label}: ${value}`)
-    .join("\n");
+<section id="faq" class="sec"><div class="c" style="max-width:840px">
+<p class="eye">FAQ</p>
+<h2 class="hd" style="margin-bottom:56px">Common questions.</h2>
+<details><summary>Can I hire you for just one service?</summary><p>Yes. Choose a single service, or combine them into a full path from edit to finished files.</p></details><details><summary>Which formats do you deliver?</summary><p>Print-ready PDF and ebook files for the platforms you plan to publish on. Tell me your platform in the brief.</p></details><details><summary>What do you need to give me a quote?</summary><p>Your genre, word count, the services you want and your target date. A sample or the full manuscript helps me scope accurately.</p></details><details><summary>Do you work with children’s books?</summary><p>Yes, including picture-book layout with text set over illustrations.</p></details>
+</div></section>
 
-  return `New project enquiry (Margin Work website)\n\n${body}\n\nAbout the project:\n${get("details")}`;
-}
+<section id="start" class="sec cta"><div class="c" style="max-width:840px">
+<p class="eye" style="color:#C9D1E3">Start a project</p>
+<h2 class="hd" style="margin-bottom:24px">Tell me about your book.</h2>
+<p class="lead">The more detail you share, the more accurate my reply. Your answers are sent to me on WhatsApp and I reply personally with a quote.</p>
+<form id="project-form" class="form" action="https://wa.me/2349060891445" method="get" target="_blank">
+<input type="hidden" name="text" value="Hi Margin Work, I’d like to start a project.">
+<fieldset><legend>1. About you</legend><div class="fg">
+<div><label class="lb" for="f-name">Full name</label><input class="fld" id="f-name" name="name" type="text" required></div>
+<div><label class="lb" for="f-email">Email</label><input class="fld" id="f-email" name="email" type="email" required></div>
+<div class="full"><label class="lb" for="f-phone">WhatsApp or phone <small>(optional)</small></label><input class="fld" id="f-phone" name="phone" type="tel"></div>
+</div></fieldset>
+<fieldset><legend>2. Services you need</legend><div class="fg"><label class="chk"><input type="checkbox" name="services" value="Developmental editing">Developmental editing</label><label class="chk"><input type="checkbox" name="services" value="Copyediting &amp; line editing">Copyediting &amp; line editing</label><label class="chk"><input type="checkbox" name="services" value="Proofreading">Proofreading</label><label class="chk"><input type="checkbox" name="services" value="Beta reading">Beta reading</label><label class="chk"><input type="checkbox" name="services" value="Cover design">Cover design</label><label class="chk"><input type="checkbox" name="services" value="Interior layout &amp; formatting">Interior layout &amp; formatting</label><label class="chk"><input type="checkbox" name="services" value="Full publishing package">Full publishing package</label></div></fieldset>
+<fieldset><legend>3. Your book</legend><div class="fg">
+<div><label class="lb" for="f-title">Book title <small>(optional)</small></label><input class="fld" id="f-title" name="title" type="text"></div>
+<div><label class="lb" for="f-genre">Genre</label><input class="fld" id="f-genre" name="genre" type="text" required placeholder="e.g. Fantasy, memoir, self-help"></div>
+<div><label class="lb" for="f-words">Word count or pages <small>(optional)</small></label><input class="fld" id="f-words" name="words" type="text"></div>
+<div><label class="lb" for="f-stage">Manuscript stage</label><select class="fld" id="f-stage" name="stage"><option value="">Choose one</option><option>Idea or outline</option><option>Draft in progress</option><option>Finished first draft</option><option>Revised draft</option><option>Ready for final polish</option></select></div>
+<div><label class="lb" for="f-publish">Where will you publish? <small>(optional)</small></label><select class="fld" id="f-publish" name="publish"><option value="">Choose one</option><option>Amazon KDP</option><option>IngramSpark</option><option>Both</option><option>A traditional publisher</option><option>Not sure yet</option></select></div>
+<div><label class="lb" for="f-deadline">Preferred deadline <small>(optional)</small></label><input class="fld" id="f-deadline" name="deadline" type="date"></div>
+<div class="full"><label class="lb" for="f-link">Link to your manuscript or samples <small>(optional)</small></label><input class="fld" id="f-link" name="link" type="url" placeholder="Google Drive, Dropbox or similar"></div>
+</div></fieldset>
+<fieldset style="margin-bottom:32px"><legend>4. More detail</legend><div class="fg">
+<div class="full"><label class="lb" for="f-details">Tell me about your project and goals</label><textarea class="fld" id="f-details" name="details" rows="6" required></textarea></div>
+<div><label class="lb" for="f-budget">Budget <small>(optional)</small></label><input class="fld" id="f-budget" name="budget" type="text" placeholder="A range or a fixed amount"></div>
+<div><label class="lb" for="f-source">How did you hear about me? <small>(optional)</small></label><input class="fld" id="f-source" name="source" type="text"></div>
+</div></fieldset>
+<button type="submit" class="btn">Send my project details</button>
+<p id="form-status" class="msg" role="status" aria-live="polite"></p>
+</form>
+</div></section>
 
-function initProjectForm(): void {
-  whenReady<HTMLFormElement>("#project-form", (form: HTMLFormElement): void => {
-    const status: HTMLElement | null = document.querySelector<HTMLElement>("#form-status");
+<footer class="foot"><div class="c" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px"><span>© Margin Work. All rights reserved.</span><a href="#start">Get a quote</a></div></footer>
 
-    const setStatus = (text: string, isError: boolean): void => {
-      if (!status) return;
-      status.textContent = text;
-      status.className = isError ? "msg err" : "msg";
-    };
 
-    form.addEventListener("submit", (e: Event): void => {
-      e.preventDefault();
-
-      const picked: number = form.querySelectorAll<HTMLInputElement>('input[name="services"]:checked').length;
-      if (picked === 0) {
-        setStatus("Please choose at least one service.", true);
-        form.querySelector<HTMLInputElement>('input[name="services"]')?.focus();
-        return;
-      }
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage(form))}`;
-      window.open(url, "_blank", "noopener");
-
-      setStatus("Opening WhatsApp with your details. ", false);
-      if (status) {
-        const link: HTMLAnchorElement = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.className = "link";
-        link.textContent = "Tap here if it doesn’t open.";
-        status.appendChild(link);
-      }
-    });
-  });
-}
-
-initHeader();
-initProjectForm();
+</div>
+</body>
+</html>
